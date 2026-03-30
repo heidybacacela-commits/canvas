@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proyecto Canvas</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.main-container {
+  background-color: rgb(14, 17, 33);
+  height: 100vh;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  background-color: #ffffff;
+  cursor: crosshair;
+}
+</style>
+
+</head>
+
+<body>
+
+<main class="main-container">
+  <canvas id="main-canvas" width="1100" height="900"></canvas>
+</main>
+
+<script>
+const mainCanvas = document.getElementById("main-canvas");
+const context = mainCanvas.getContext("2d");
+
+let initialX;
+let initialY;
+
+const dibujar = (cursorX, cursorY) => {
+  context.beginPath();
+  context.moveTo(initialX, initialY);
+
+  context.lineWidth = 20; // Ajustado (290 es demasiado grande)
+  context.strokeStyle = "#000";
+  context.lineCap = "round";
+  context.lineJoin = "round";
+
+  context.lineTo(cursorX, cursorY);
+  context.stroke();
+
+  initialX = cursorX;
+  initialY = cursorY;
+};
+
+const mouseDown = (evt) => {
+  initialX = evt.offsetX;
+  initialY = evt.offsetY;
+
+  dibujar(initialX, initialY);
+  mainCanvas.addEventListener("mousemove", mouseMoving);
+};
+
+const mouseMoving = (evt) => {
+  dibujar(evt.offsetX, evt.offsetY);
+};
+
+const mouseUp = () => {
+  mainCanvas.removeEventListener("mousemove", mouseMoving);
+};
+
+mainCanvas.addEventListener("mousedown", mouseDown);
+mainCanvas.addEventListener("mouseup", mouseUp);
+</script>
+
+</body>
+</html>
